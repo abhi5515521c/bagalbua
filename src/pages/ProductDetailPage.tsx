@@ -123,6 +123,46 @@ export const ProductDetailPage: React.FC = () => {
               <p className="text-xs text-[#a3a3a3] font-sans leading-relaxed">{product.design_story}</p>
             </div>
 
+            {/* Colorway Selector Pill Buttons */}
+            <div>
+              <label className="text-xs font-mono text-white uppercase tracking-wider font-bold block mb-2">Select Colorway:</label>
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedColor('BLACK');
+                    const blackImg = product.images.find(img => img.includes('black')) || product.images[0];
+                    if (blackImg) setSelectedImage(blackImg);
+                  }}
+                  className={`py-3 px-4 text-xs font-mono font-bold uppercase rounded-lg border transition-all flex items-center justify-center gap-2 ${
+                    selectedColor === 'BLACK'
+                      ? 'bg-[#b91c1c] border-[#b91c1c] text-white shadow-accent-glow'
+                      : 'bg-[#141414] border-[#2a2a2a] text-[#a3a3a3] hover:border-white hover:text-white'
+                  }`}
+                >
+                  <span className="w-3 h-3 rounded-full bg-black border border-white/40" />
+                  BLACK
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedColor('WHITE');
+                    const whiteImg = product.images.find(img => img.includes('white'));
+                    if (whiteImg) setSelectedImage(whiteImg);
+                  }}
+                  className={`py-3 px-4 text-xs font-mono font-bold uppercase rounded-lg border transition-all flex items-center justify-center gap-2 ${
+                    selectedColor === 'WHITE'
+                      ? 'bg-[#b91c1c] border-[#b91c1c] text-white shadow-accent-glow'
+                      : 'bg-[#141414] border-[#2a2a2a] text-[#a3a3a3] hover:border-white hover:text-white'
+                  }`}
+                >
+                  <span className="w-3 h-3 rounded-full bg-white border border-black/40" />
+                  WHITE
+                </button>
+              </div>
+            </div>
+
             {/* Size Selector Pill Buttons */}
             <div>
               <div className="flex justify-between items-center mb-2">

@@ -62,11 +62,15 @@ export const OrderRequestPage: React.FC = () => {
     const whatsappNumber = usePhoneForWhatsapp ? phone.trim() : (whatsapp.trim() || phone.trim());
 
     try {
+      const activeMockupImage = color === 'WHITE'
+        ? (selectedProduct.images.find(img => img.includes('white')) || selectedProduct.images[0])
+        : (selectedProduct.images.find(img => img.includes('black')) || selectedProduct.images[0]);
+
       const res = await dbService.submitOrderRequest({
         product_id: selectedProduct.id,
         product_name: selectedProduct.name,
         product_price: selectedProduct.price_inr,
-        product_image: selectedProduct.images[0],
+        product_image: activeMockupImage,
         size,
         color,
         quantity,
@@ -88,7 +92,7 @@ export const OrderRequestPage: React.FC = () => {
         const confirmationData = {
           requestId: res.id,
           productName: selectedProduct.name,
-          productImage: selectedProduct.images[0],
+          productImage: activeMockupImage,
           price: selectedProduct.price_inr,
           size,
           color,
@@ -147,15 +151,22 @@ export const OrderRequestPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
               
-              {/* Product Thumbnail */}
+              {/* Product Thumbnail — Automatically swaps between Black & White mockups */}
               <div className="relative rounded-xl overflow-hidden border border-[#2a2a2a] bg-[#0a0a0a] aspect-square max-w-[200px] mx-auto md:mx-0">
                 <img
-                  src={selectedProduct.images[0]}
-                  alt={selectedProduct.name}
-                  className="w-full h-full object-cover object-center"
+                  src={
+                    color === 'WHITE'
+                      ? (selectedProduct.images.find(img => img.includes('white')) || selectedProduct.images[0])
+                      : (selectedProduct.images.find(img => img.includes('black')) || selectedProduct.images[0])
+                  }
+                  alt={`${selectedProduct.name} ${color}`}
+                  className="w-full h-full object-cover object-center transition-all duration-300"
                 />
                 <span className="absolute top-2 right-2 px-2 py-0.5 bg-[#b91c1c] text-white font-mono text-[10px] font-bold rounded">
                   ₹{selectedProduct.price_inr}
+                </span>
+                <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-black/80 backdrop-blur-sm border border-white/20 text-white font-mono text-[10px] font-bold rounded uppercase">
+                  {color}
                 </span>
               </div>
 
