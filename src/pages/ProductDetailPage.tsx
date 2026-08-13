@@ -15,7 +15,7 @@ export const ProductDetailPage: React.FC = () => {
 
   const [selectedImage, setSelectedImage] = useState(product.images[0]);
   const [selectedSize, setSelectedSize] = useState<SizeOption>('L');
-  const [selectedColor, setSelectedColor] = useState('Obsidian Black');
+  const [selectedColor, setSelectedColor] = useState('BLACK');
   const [quantity, setQuantity] = useState(1);
   const [addedNotice, setAddedNotice] = useState(false);
 

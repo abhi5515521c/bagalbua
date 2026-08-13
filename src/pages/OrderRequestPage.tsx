@@ -11,7 +11,7 @@ export const OrderRequestPage: React.FC = () => {
 
   const productIdParam = searchParams.get('product') || INITIAL_PRODUCTS[0].id;
   const initialSize = (searchParams.get('size') as SizeOption) || 'M';
-  const initialColor = searchParams.get('color') || 'Obsidian Black';
+  const initialColor = searchParams.get('color') || 'BLACK';
   const initialQty = parseInt(searchParams.get('qty') || '1', 10);
 
   const [selectedProduct, setSelectedProduct] = useState<Product>(
@@ -206,11 +206,10 @@ export const OrderRequestPage: React.FC = () => {
                     <select
                       value={color}
                       onChange={(e) => setColor(e.target.value)}
-                      className="w-full px-4 py-3 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg text-white text-xs font-mono focus:border-[#b91c1c] focus:outline-none cursor-pointer uppercase"
+                      className="w-full px-4 py-3 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg text-white text-xs font-mono focus:border-[#b91c1c] focus:outline-none cursor-pointer uppercase font-bold"
                     >
-                      <option value="Obsidian Black">Obsidian Black</option>
-                      <option value="Pristine White">Pristine White</option>
-                      <option value="Relic Dark Gray">Relic Dark Gray</option>
+                      <option value="BLACK">BLACK</option>
+                      <option value="WHITE">WHITE</option>
                     </select>
                   </div>
                 </div>
