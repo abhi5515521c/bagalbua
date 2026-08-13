@@ -1,13 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Filter, SlidersHorizontal, Flame } from 'lucide-react';
+import { Filter, SlidersHorizontal } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { INITIAL_PRODUCTS } from '../lib/mockData';
 
 export const CollectionsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialTier = searchParams.get('tier') || 'All';
-  const initialCategory = searchParams.get('category') || 'All';
+  const initialTier = searchParams.get('tier') || 'ALL';
 
   const [selectedTier, setSelectedTier] = useState<string>(initialTier);
   const [sortBy, setSortBy] = useState<'featured' | 'price-low' | 'price-high' | 'newest'>('featured');
@@ -18,15 +17,16 @@ export const CollectionsPage: React.FC = () => {
 
   useEffect(() => {
     const tierFromUrl = searchParams.get('tier');
-    const categoryFromUrl = searchParams.get('category');
-    if (tierFromUrl) setSelectedTier(tierFromUrl);
-    else if (categoryFromUrl === 'limited') setSelectedTier('Limited');
-    else setSelectedTier('All');
+    if (tierFromUrl) setSelectedTier(tierFromUrl.toUpperCase());
+    else setSelectedTier('ALL');
   }, [searchParams]);
 
-  let filtered = INITIAL_PRODUCTS.filter((product) => {
-    if (selectedTier === 'All') return true;
-    return product.edition_tier.toLowerCase() === selectedTier.toLowerCase();
+  const filtered = INITIAL_PRODUCTS.filter((product) => {
+    if (selectedTier.toUpperCase() === 'ALL') return true;
+    return (
+      product.edition_tier.toUpperCase() === selectedTier.toUpperCase() ||
+      (product.team && product.team.toUpperCase() === selectedTier.toUpperCase())
+    );
   });
 
   // Sorting logic
@@ -40,7 +40,7 @@ export const CollectionsPage: React.FC = () => {
 
   const handleTierFilter = (tier: string) => {
     setSelectedTier(tier);
-    if (tier === 'All') {
+    if (tier === 'ALL') {
       searchParams.delete('tier');
       searchParams.delete('category');
     } else {
@@ -48,6 +48,8 @@ export const CollectionsPage: React.FC = () => {
     }
     setSearchParams(searchParams);
   };
+
+  const categories = ['ALL', 'TEAM OG', 'TEAM PANJA', 'TEAM PK'];
 
   return (
     <div className="pt-28 pb-20 bg-[#0a0a0a] min-h-screen">
@@ -60,51 +62,66 @@ export const CollectionsPage: React.FC = () => {
             DROP 01 <span className="text-[#b91c1c]">COLLECTIONS</span>
           </h1>
           <p className="text-sm text-[#a3a3a3] font-sans max-w-xl mt-2">
-            Explore 180-260 GSM heavyweight street tees engineered with boxy silhouettes and raw distress graphics.
+            Explore 180-260 GSM heavyweight street tees across TEAM OG, TEAM PANJA, and TEAM PK.
           </p>
         </div>
 
         {/* Filter and Sort Bar */}
         <div className="bg-[#141414] border border-[#2a2a2a] rounded-xl p-4 mb-10 flex flex-col md:flex-row items-center justify-between gap-4">
           
-          {/* Tier Filter Pills */}
+          {/* Team Filter Pills */}
           <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
             <span className="text-xs font-mono text-[#a3a3a3] uppercase mr-2 flex items-center gap-1">
-              <Filter className="w-3.5 h-3.5 text-[#b91c1c]" /> Edition Tier:
+              <Filter className="w-3.5 h-3.5 text-[#b91c1c]" /> TEAM CATEGORIES:
             </span>
-            {['All', 'Limited', 'Deluxe', 'Standard'].map((tier) => (
-              <button
-                key={tier}
-                onClick={() => handleTierFilter(tier)}
-                className={`px-4 py-1.5 text-xs font-mono font-bold uppercase rounded border transition-all ${
-                  selectedTier === tier
-                    ? 'bg-[#b91c1c] border-[#b91c1c] text-white shadow-accent-glow'
-                    : 'bg-[#0a0a0a] border-[#2a2a2a] text-[#a3a3a3] hover:border-white'
-                }`}
-              >
-                {tier === 'Limited' && <Flame className="w-3 h-3 inline mr-1 text-white" />}
-                {tier}
-              </button>
-            ))}
+            {categories.map((tier) => {
+              const isActive = selectedTier.toUpperCase() === tier.toUpperCase();
+              return (
+                <button
+                  key={tier}
+                  onClick={() => handleTierFilter(tier)}
+                  className={`px-4 py-2 rounded-lg text-xs font-mono font-bold tracking-wider transition-all duration-200 uppercase ${
+                    isActive
+                      ? 'bg-[#b91c1c] text-white shadow-accent-glow'
+                      : 'bg-[#0a0a0a] text-[#a3a3a3] border border-[#2a2a2a] hover:border-white hover:text-white'
+                  }`}
+                >
+                  {tier}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Sort Dropdown */}
-          <div className="flex items-center space-x-3 w-full md:w-auto justify-end">
+          {/* Sort By Dropdown */}
+          <div className="flex items-center gap-3 w-full md:w-auto justify-end">
             <span className="text-xs font-mono text-[#a3a3a3] uppercase flex items-center gap-1">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#b91c1c]" /> Sort By:
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#b91c1c]" /> SORT BY:
             </span>
             <select
               value={sortBy}
-              onChange={(e: any) => setSortBy(e.target.value)}
-              className="px-4 py-2 bg-[#0a0a0a] border border-[#2a2a2a] rounded text-white text-xs font-mono focus:border-[#b91c1c] focus:outline-none"
+              onChange={(e) => setSortBy(e.target.value as any)}
+              className="bg-[#0a0a0a] border border-[#2a2a2a] text-white text-xs font-mono rounded-lg px-3 py-2 focus:border-[#b91c1c] focus:outline-none cursor-pointer uppercase"
             >
-              <option value="featured">Featured Drops</option>
-              <option value="price-low">Price: Low to High</option>
-              <option value="price-high">Price: High to Low</option>
-              <option value="newest">Availability / Limited Stock</option>
+              <option value="featured">FEATURED DROPS</option>
+              <option value="price-low">PRICE: LOW TO HIGH</option>
+              <option value="price-high">PRICE: HIGH TO LOW</option>
+              <option value="newest">STOCK AVAILABLE</option>
             </select>
           </div>
 
+        </div>
+
+        {/* Product Count Status */}
+        <div className="mb-6 flex justify-between items-center text-xs font-mono text-[#a3a3a3]">
+          <span>SHOWING {filtered.length} OF {INITIAL_PRODUCTS.length} GARMENTS</span>
+          {selectedTier.toUpperCase() !== 'ALL' && (
+            <button
+              onClick={() => handleTierFilter('ALL')}
+              className="text-[#b91c1c] hover:underline uppercase font-bold"
+            >
+              CLEAR TEAM FILTER ×
+            </button>
+          )}
         </div>
 
         {/* Product Grid */}
@@ -115,8 +132,14 @@ export const CollectionsPage: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="py-24 text-center text-[#a3a3a3] font-mono text-sm bg-[#141414] border border-[#2a2a2a] rounded-2xl">
-            No garments match the selected tier filter.
+          <div className="text-center py-20 bg-[#141414] rounded-2xl border border-[#2a2a2a]">
+            <p className="text-lg font-mono text-[#a3a3a3]">NO GARMENTS FOUND FOR THIS TEAM CATEGORY.</p>
+            <button
+              onClick={() => handleTierFilter('ALL')}
+              className="mt-4 px-6 py-2.5 bg-[#b91c1c] text-white text-xs font-mono uppercase tracking-widest font-bold rounded hover:bg-red-700 transition-colors"
+            >
+              VIEW ALL GARMENTS
+            </button>
           </div>
         )}
 

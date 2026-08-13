@@ -3,8 +3,8 @@ import type { Product } from '../types';
 export const INITIAL_PRODUCTS: Product[] = [
   {
     id: '11111111-1111-1111-1111-111111111111',
-    name: 'BAGALBUA YAHWEH TEE',
-    description: 'Heavyweight 240 GSM combed cotton oversized streetwear tee featuring high-density screenprint typography and distressed drop artwork.',
+    name: 'BAGALBUA TEAM OG TEE',
+    description: 'Heavyweight 240 GSM combed cotton oversized streetwear tee featuring signature TEAM OG front typography and distressed drop artwork.',
     design_story: 'Inspired by raw street fashion and minimalist typography. Crafted from pre-shrunk organic jersey with double-stitched reinforced collar ribbing.',
     price_inr: 1899,
     images: [
@@ -16,7 +16,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     ],
     is_limited: true,
     stock_count: 42,
-    edition_tier: 'Deluxe',
+    edition_tier: 'TEAM OG',
+    team: 'TEAM OG',
     materials: '240 GSM 100% Combed Organic Cotton',
     fit: 'Oversized Boxy Fit',
     variants: [
@@ -29,8 +30,8 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: '22222222-2222-2222-2222-222222222222',
-    name: 'BAGALBUA RELIC EDITION TEE',
-    description: 'Boxy fit streetwear tee with signature front emblem and distressed back graphic print on bio-washed cotton.',
+    name: 'BAGALBUA TEAM PANJA TEE',
+    description: 'Boxy fit streetwear tee with signature TEAM PANJA emblem and distressed back graphic print on bio-washed cotton.',
     design_story: 'Represents modern brutalist architecture distilled into high-fashion drop culture. Engineered for long-lasting neck ribbing structure.',
     price_inr: 1499,
     images: [
@@ -42,7 +43,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     ],
     is_limited: true,
     stock_count: 18,
-    edition_tier: 'Standard',
+    edition_tier: 'TEAM PANJA',
+    team: 'TEAM PANJA',
     materials: '180 GSM Bio-Washed Ring-Spun Cotton',
     fit: 'Standard Relic Fit',
     variants: [
@@ -55,8 +57,8 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: '33333333-3333-3333-3333-333333333333',
-    name: 'BAGALBUA OBSIDIAN CORE TEE',
-    description: 'Ultra-limited collector edition drop tee packaged in a vacuum-sealed matte box with numbered drop authenticity certificate.',
+    name: 'BAGALBUA TEAM PK TEE',
+    description: 'Ultra-limited collector edition drop tee packaged in a vacuum-sealed matte box with numbered TEAM PK drop authenticity certificate.',
     design_story: 'The crown jewel of Drop 01. 260 GSM heavy French terry jersey with high-density rubberized studio branding across the chest.',
     price_inr: 2499,
     images: [
@@ -68,7 +70,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     ],
     is_limited: true,
     stock_count: 7,
-    edition_tier: 'Limited',
+    edition_tier: 'TEAM PK',
+    team: 'TEAM PK',
     materials: '260 GSM Heavy French Terry Cotton',
     fit: 'Ultra Heavyweight Boxy Fit',
     variants: [
@@ -82,12 +85,12 @@ export const INITIAL_PRODUCTS: Product[] = [
 ];
 
 export const LOOKBOOK_ITEMS = [
-  { id: 'lb1', image: '/products/1/front_black.png', title: 'BAGALBUA DROP 01', subtitle: 'Yahweh Front Graphic' },
-  { id: 'lb2', image: '/products/1/back_black.png', title: 'BLACK RELIC BACK', subtitle: 'High Density Screenprint' },
-  { id: 'lb3', image: '/products/2/front_black.png', title: 'BAGALBUA EMBLEM', subtitle: 'Obsidian Black Drop' },
-  { id: 'lb4', image: '/products/2/back_white.png', title: 'PRISTINE WHITE BACK', subtitle: 'Analog CRT Distortion' },
-  { id: 'lb5', image: '/products/3/mockup_1.png', title: 'OBSIDIAN CORE 03', subtitle: 'Heavyweight French Terry' },
-  { id: 'lb6', image: '/products/3/mockup_2.png', title: 'LIMITED ARCHIVE', subtitle: 'Numbered Box Packaging' }
+  { id: 'lb1', image: '/products/1/front_black.png', title: 'TEAM OG', subtitle: 'Yahweh Front Graphic' },
+  { id: 'lb2', image: '/products/1/back_black.png', title: 'TEAM OG BACK', subtitle: 'High Density Screenprint' },
+  { id: 'lb3', image: '/products/2/front_black.png', title: 'TEAM PANJA', subtitle: 'Obsidian Black Drop' },
+  { id: 'lb4', image: '/products/2/back_white.png', title: 'TEAM PANJA WHITE', subtitle: 'Analog CRT Distortion' },
+  { id: 'lb5', image: '/products/3/mockup_1.png', title: 'TEAM PK', subtitle: 'Heavyweight French Terry' },
+  { id: 'lb6', image: '/products/3/mockup_2.png', title: 'TEAM PK ARCHIVE', subtitle: 'Numbered Box Packaging' }
 ];
 
 export const SOCIAL_PROOF_ITEMS = [
@@ -96,7 +99,7 @@ export const SOCIAL_PROOF_ITEMS = [
     name: 'Rohan V.',
     role: 'Verified Collector',
     handle: '@rohan.raw',
-    quote: 'The 240 GSM weight on the Yahweh Tee is unreal. Feels like armor. Easily the best drop of 2026.',
+    quote: 'The 240 GSM weight on the Team OG Tee is unreal. Feels like armor. Easily the best drop of 2026.',
     rating: 5,
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'
   },
@@ -105,7 +108,7 @@ export const SOCIAL_PROOF_ITEMS = [
     name: 'Aanya K.',
     role: 'Fashion Stylist',
     handle: '@aanya_styles',
-    quote: 'The print detail and heavyweight collar on Bagalbua Drop 03 is flawless. Highly recommended.',
+    quote: 'The print detail and heavyweight collar on Team PK is flawless. Highly recommended.',
     rating: 5,
     avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80'
   },

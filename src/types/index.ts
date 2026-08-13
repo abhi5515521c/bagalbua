@@ -1,5 +1,5 @@
 export type SizeOption = 'S' | 'M' | 'L' | 'XL' | 'XXL';
-export type EditionTier = 'Standard' | 'Deluxe' | 'Limited';
+export type EditionTier = 'Standard' | 'Deluxe' | 'Limited' | 'TEAM OG' | 'TEAM PANJA' | 'TEAM PK';
 
 export interface ProductVariant {
   id: string;
@@ -20,6 +20,7 @@ export interface Product {
   is_limited: boolean;
   stock_count: number;
   edition_tier: EditionTier;
+  team?: 'TEAM OG' | 'TEAM PANJA' | 'TEAM PK';
   materials?: string;
   fit?: string;
   variants?: ProductVariant[];

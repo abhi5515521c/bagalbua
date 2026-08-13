@@ -54,23 +54,38 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-6">
             <Link
               to="/collections"
               className={`text-xs font-semibold uppercase tracking-widest hover:text-[#b91c1c] transition-colors ${
-                location.pathname === '/collections' ? 'text-[#b91c1c]' : 'text-[#a3a3a3]'
+                location.pathname === '/collections' && !location.search ? 'text-[#b91c1c]' : 'text-[#a3a3a3]'
               }`}
             >
               Shop All
             </Link>
             <Link
-              to="/collections?category=limited"
-              className={`text-xs font-semibold uppercase tracking-widest hover:text-[#b91c1c] transition-colors flex items-center gap-1.5 ${
-                location.pathname.includes('category=limited') ? 'text-[#b91c1c]' : 'text-[#a3a3a3]'
+              to="/collections?tier=TEAM%20OG"
+              className={`text-xs font-semibold uppercase tracking-widest hover:text-[#b91c1c] transition-colors ${
+                location.search.includes('TEAM%20OG') ? 'text-[#b91c1c]' : 'text-[#a3a3a3]'
               }`}
             >
-              <Flame className="w-3.5 h-3.5 text-[#b91c1c] animate-pulse" />
-              Limited Drops
+              Team OG
+            </Link>
+            <Link
+              to="/collections?tier=TEAM%20PANJA"
+              className={`text-xs font-semibold uppercase tracking-widest hover:text-[#b91c1c] transition-colors ${
+                location.search.includes('TEAM%20PANJA') ? 'text-[#b91c1c]' : 'text-[#a3a3a3]'
+              }`}
+            >
+              Team Panja
+            </Link>
+            <Link
+              to="/collections?tier=TEAM%20PK"
+              className={`text-xs font-semibold uppercase tracking-widest hover:text-[#b91c1c] transition-colors ${
+                location.search.includes('TEAM%20PK') ? 'text-[#b91c1c]' : 'text-[#a3a3a3]'
+              }`}
+            >
+              Team PK
             </Link>
             <Link
               to="/about"
@@ -79,14 +94,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               }`}
             >
               Brand Story
-            </Link>
-            <Link
-              to="/shipping-returns"
-              className={`text-xs font-semibold uppercase tracking-widest hover:text-[#b91c1c] transition-colors ${
-                location.pathname === '/shipping-returns' ? 'text-[#b91c1c]' : 'text-[#a3a3a3]'
-              }`}
-            >
-              Shipping & Returns
             </Link>
           </nav>
 
@@ -155,28 +162,33 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
             </Link>
             <Link
               to="/collections"
-              className="block font-heading text-3xl tracking-widest text-[#f2f2f2] hover:text-[#b91c1c]"
+              className="block font-heading text-2xl sm:text-3xl tracking-widest text-[#f2f2f2] hover:text-[#b91c1c]"
             >
               SHOP ALL TEES
             </Link>
             <Link
-              to="/collections?category=limited"
-              className="block font-heading text-3xl tracking-widest text-[#b91c1c] flex items-center gap-2"
+              to="/collections?tier=TEAM%20OG"
+              className="block font-heading text-2xl sm:text-3xl tracking-widest text-[#b91c1c] hover:text-white"
             >
-              <Flame className="w-6 h-6 text-[#b91c1c]" />
-              LIMITED DROPS
+              TEAM OG
+            </Link>
+            <Link
+              to="/collections?tier=TEAM%20PANJA"
+              className="block font-heading text-2xl sm:text-3xl tracking-widest text-[#b91c1c] hover:text-white"
+            >
+              TEAM PANJA
+            </Link>
+            <Link
+              to="/collections?tier=TEAM%20PK"
+              className="block font-heading text-2xl sm:text-3xl tracking-widest text-[#b91c1c] hover:text-white"
+            >
+              TEAM PK
             </Link>
             <Link
               to="/about"
-              className="block font-heading text-3xl tracking-widest text-[#f2f2f2] hover:text-[#b91c1c]"
+              className="block font-heading text-2xl sm:text-3xl tracking-widest text-[#a3a3a3] hover:text-white"
             >
               THE BRAND
-            </Link>
-            <Link
-              to="/shipping-returns"
-              className="block font-heading text-2xl tracking-widest text-[#a3a3a3] hover:text-white"
-            >
-              SHIPPING & RETURNS
             </Link>
           </div>
 
