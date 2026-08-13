@@ -35,9 +35,22 @@ export const Footer: React.FC = () => {
             </div>
             <div>
               <h4 className="text-sm font-bold text-white uppercase tracking-wider">Hassle-Free Size Exchanges</h4>
-              <p className="text-xs text-[#a3a3a3] mt-0.5">Easy returns and size swap window for 7 days.</p>
             </div>
           </div>
+        </div>
+
+        {/* Brand Header Banner */}
+        <div className="flex flex-col sm:flex-row items-center justify-between pb-10 mb-10 border-b border-[#2a2a2a] gap-6">
+          <Link to="/">
+            <img
+              src="/logo.png"
+              alt="BAGALBUA"
+              className="h-12 sm:h-16 w-auto object-contain drop-shadow-[0_0_20px_rgba(185,28,28,0.5)] hover:scale-105 transition-transform"
+            />
+          </Link>
+          <span className="text-xs font-mono text-[#a3a3a3] uppercase tracking-widest text-center sm:text-right">
+            EXCLUSIVE STREETWEAR DROP CULTURE • PAN-INDIA
+          </span>
         </div>
 
         {/* 4 Column Layout */}
@@ -51,13 +64,13 @@ export const Footer: React.FC = () => {
                 <Link to="/collections" className="hover:text-[#b91c1c] transition-colors">ALL COLLECTIONS</Link>
               </li>
               <li>
-                <Link to="/collections?category=limited" className="hover:text-[#b91c1c] transition-colors">LIMITED DROP 01</Link>
+                <Link to="/collections?tier=TEAM%20OG" className="hover:text-[#b91c1c] transition-colors">TEAM OG DROPS</Link>
               </li>
               <li>
-                <Link to="/collections?tier=Deluxe" className="hover:text-[#b91c1c] transition-colors">DELUXE EDITIONS</Link>
+                <Link to="/collections?tier=TEAM%20PANJA" className="hover:text-[#b91c1c] transition-colors">TEAM PANJA DROPS</Link>
               </li>
               <li>
-                <Link to="/collections?tier=Standard" className="hover:text-[#b91c1c] transition-colors">STANDARD HEAVYWEIGHTS</Link>
+                <Link to="/collections?tier=TEAM%20PK" className="hover:text-[#b91c1c] transition-colors">TEAM PK DROPS</Link>
               </li>
             </ul>
           </div>
@@ -128,7 +141,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar: Copyright & Payment Badges */}
         <div className="pt-8 border-t border-[#2a2a2a] flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-2 text-xs font-mono text-[#a3a3a3]">
-            <span>© {new Date().getFullYear()} STUDIO STREETWEAR CORP. ALL RIGHTS RESERVED.</span>
+            <span>© {new Date().getFullYear()} BAGALBUA STREETWEAR CORP. ALL RIGHTS RESERVED.</span>
           </div>
 
           {/* Payment Badges */}

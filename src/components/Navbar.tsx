@@ -44,11 +44,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
         <div className="flex items-center justify-between">
           
           {/* Logo Left */}
-          <Link to="/" className="group flex items-center gap-2">
-            <span className="font-heading text-3xl sm:text-4xl tracking-widest text-[#f2f2f2] group-hover:text-white transition-colors">
-              STUDIO<span className="text-[#b91c1c]">.</span>
-            </span>
-            <span className="hidden sm:inline-block px-2 py-0.5 text-[10px] uppercase font-mono tracking-widest bg-[#b91c1c]/10 text-[#b91c1c] border border-[#b91c1c]/30 rounded">
+          <Link to="/" className="group flex items-center gap-3 py-1">
+            <img
+              src="/logo.png"
+              alt="BAGALBUA"
+              className="h-10 sm:h-14 md:h-16 w-auto object-contain transition-all duration-300 group-hover:scale-105 drop-shadow-[0_0_15px_rgba(185,28,28,0.4)]"
+            />
+            <span className="hidden md:inline-block px-2.5 py-1 text-[10px] uppercase font-mono tracking-widest bg-[#b91c1c]/10 text-[#b91c1c] border border-[#b91c1c]/30 rounded font-bold">
               DROP 01 LIVE
             </span>
           </Link>
