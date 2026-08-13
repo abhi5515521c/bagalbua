@@ -45,7 +45,7 @@ export const HomePage: React.FC = () => {
             to="/collections"
             className="group relative inline-flex items-center gap-2.5 px-6 py-2.5 sm:px-8 sm:py-3.5 bg-black/40 backdrop-blur-md border border-white/20 rounded-full font-mono text-xs sm:text-sm uppercase tracking-widest text-white shadow-2xl transition-all duration-300 hover:bg-[#b91c1c]/90 hover:border-[#b91c1c] hover:shadow-accent-glow hover:scale-105"
           >
-            <span>GET YOURS NOW</span>
+            <span>PRE-ORDER NOW</span>
             <ArrowRight className="w-4 h-4 text-[#b91c1c] group-hover:text-white group-hover:translate-x-1 transition-all" />
           </Link>
         </div>

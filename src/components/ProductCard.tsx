@@ -57,9 +57,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <div className="absolute bottom-3 left-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <Link
             to={`/request-order?product=${product.id}`}
-            className="w-full py-2.5 bg-[#b91c1c] text-white font-mono text-xs uppercase tracking-widest rounded shadow-lg hover:bg-red-700 transition-colors flex items-center justify-center gap-2"
+            className="w-full py-2.5 bg-[#b91c1c] text-white font-mono text-xs uppercase tracking-widest rounded shadow-lg hover:bg-red-700 transition-colors flex items-center justify-center gap-2 font-bold"
           >
-            <ShoppingBag className="w-4 h-4" /> Request Order
+            <ShoppingBag className="w-4 h-4" /> Pre-Order Now
           </Link>
         </div>
       </div>

@@ -127,10 +127,10 @@ export const OrderRequestPage: React.FC = () => {
         {/* Page Title Header */}
         <div className="mb-10 border-b border-[#2a2a2a] pb-6">
           <span className="px-3 py-1 bg-[#b91c1c]/10 text-[#b91c1c] border border-[#b91c1c]/30 rounded-full text-xs font-mono font-bold tracking-widest uppercase inline-block mb-3">
-            MANUAL ORDER REQUEST
+            GARMENT PRE-ORDER
           </span>
           <h1 className="font-heading text-4xl sm:text-5xl text-white uppercase tracking-wider">
-            REQUEST TO <span className="text-[#b91c1c]">ORDER</span>
+            PRE-ORDER <span className="text-[#b91c1c]">NOW</span>
           </h1>
           <p className="text-sm text-[#a3a3a3] font-sans max-w-xl mt-2 leading-relaxed">
             No upfront payment required. Fill out your details below and our team will contact you directly via Phone / WhatsApp within 24 hours to confirm your order details and arrange payment.

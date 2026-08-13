@@ -172,13 +172,13 @@ export const ProductDetailPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Request to Order CTA */}
+            {/* Pre-Order Now CTA */}
             <div className="space-y-3 pt-2">
               <button
                 onClick={() => navigate(`/request-order?product=${product.id}&size=${selectedSize}&qty=${quantity}`)}
                 className="w-full py-4 bg-[#b91c1c] text-white font-mono text-xs uppercase tracking-widest font-bold rounded-xl shadow-accent-glow hover:bg-red-700 transition-all transform hover:scale-[1.01] flex items-center justify-center gap-3 text-sm"
               >
-                <ShoppingBag className="w-5 h-5" /> REQUEST TO ORDER
+                <ShoppingBag className="w-5 h-5" /> PRE-ORDER NOW
               </button>
 
               <p className="text-[11px] font-mono text-[#a3a3a3] text-center">

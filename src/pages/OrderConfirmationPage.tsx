@@ -50,10 +50,10 @@ export const OrderConfirmationPage: React.FC = () => {
 
           <div className="space-y-2">
             <span className="text-xs font-mono text-[#b91c1c] uppercase tracking-widest font-bold">
-              REQUEST RECEIVED
+              PRE-ORDER RECEIVED
             </span>
             <h1 className="font-heading text-4xl sm:text-5xl text-white uppercase tracking-wider">
-              ORDER REQUEST <span className="text-[#b91c1c]">CONFIRMED</span>
+              PRE-ORDER <span className="text-[#b91c1c]">CONFIRMED</span>
             </h1>
           </div>
 
