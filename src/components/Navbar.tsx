@@ -127,18 +127,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               </button>
             )}
 
-            <button
-              onClick={toggleCart}
-              aria-label="Shopping Cart"
-              className="relative p-2 text-[#a3a3a3] hover:text-white transition-colors"
+            <Link
+              to="/admin/orders"
+              title="Team Orders Admin"
+              className="px-3 py-1.5 bg-[#141414] border border-[#2a2a2a] rounded text-[10px] font-mono uppercase text-[#a3a3a3] hover:border-[#b91c1c] hover:text-white transition-colors"
             >
-              <ShoppingBag className="w-5 h-5" />
-              {totalItemCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#b91c1c] text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center border-2 border-[#0a0a0a] animate-scale-in">
-                  {totalItemCount}
-                </span>
-              )}
-            </button>
+              ADMIN
+            </Link>
 
             {/* Mobile Hamburger Toggle */}
             <button

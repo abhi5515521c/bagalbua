@@ -79,6 +79,29 @@ CREATE TABLE IF NOT EXISTS public.newsletter_signups (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
+-- 8. ORDER REQUESTS TABLE (Manual Order Request Flow)
+CREATE TABLE IF NOT EXISTS public.order_requests (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    product_id UUID REFERENCES public.products(id) ON DELETE SET NULL,
+    product_name TEXT NOT NULL,
+    variant_id UUID REFERENCES public.product_variants(id) ON DELETE SET NULL,
+    size TEXT NOT NULL,
+    color TEXT,
+    quantity INTEGER NOT NULL CHECK (quantity > 0) DEFAULT 1,
+    customer_name TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    whatsapp TEXT,
+    email TEXT,
+    address_line1 TEXT NOT NULL,
+    address_line2 TEXT,
+    city TEXT NOT NULL,
+    state TEXT NOT NULL,
+    pincode TEXT NOT NULL,
+    notes TEXT,
+    status TEXT NOT NULL CHECK (status IN ('new', 'contacted', 'confirmed', 'paid', 'fulfilled', 'cancelled')) DEFAULT 'new',
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
 -- ============================================================
 -- ROW LEVEL SECURITY (RLS) POLICIES
 -- ============================================================
@@ -112,11 +135,10 @@ CREATE POLICY "Users view own orders" ON public.orders FOR SELECT USING (auth.ui
 CREATE POLICY "Users create orders" ON public.orders FOR INSERT WITH CHECK (true);
 CREATE POLICY "Users update own orders" ON public.orders FOR UPDATE USING (auth.uid() = customer_id);
 
--- Order Items: Viewable if owner of order
-CREATE POLICY "Users view own order items" ON public.order_items FOR SELECT USING (
-    EXISTS (SELECT 1 FROM public.orders WHERE orders.id = order_items.order_id AND orders.customer_id = auth.uid())
-);
-CREATE POLICY "Users insert order items" ON public.order_items FOR INSERT WITH CHECK (true);
+ALTER TABLE public.order_requests ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public can submit order requests" ON public.order_requests FOR INSERT WITH CHECK (true);
+CREATE POLICY "Public & Team view order requests" ON public.order_requests FOR SELECT USING (true);
+CREATE POLICY "Team update order requests" ON public.order_requests FOR UPDATE USING (true);
 
 -- ============================================================
 -- SEED DATA (INITIAL DROP SEED PRODUCTS)

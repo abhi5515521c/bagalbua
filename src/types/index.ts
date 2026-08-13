@@ -80,6 +80,32 @@ export interface Order {
   created_at: string;
 }
 
+export type OrderRequestStatus = 'new' | 'contacted' | 'confirmed' | 'paid' | 'fulfilled' | 'cancelled';
+
+export interface OrderRequest {
+  id: string;
+  product_id: string;
+  product_name: string;
+  product_price?: number;
+  product_image?: string;
+  variant_id?: string;
+  size: SizeOption;
+  color?: string;
+  quantity: number;
+  customer_name: string;
+  phone: string;
+  whatsapp?: string;
+  email?: string;
+  address_line1: string;
+  address_line2?: string;
+  city: string;
+  state: string;
+  pincode: string;
+  notes?: string;
+  status: OrderRequestStatus;
+  created_at: string;
+}
+
 export interface NewsletterSignup {
   id?: string;
   email: string;

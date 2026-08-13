@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ChevronDown, Plus, Minus, ShoppingBag, Flame, Sparkles, Check } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { INITIAL_PRODUCTS } from '../lib/mockData';
@@ -8,6 +8,7 @@ import { useCart } from '../context/CartContext';
 
 export const ProductDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const { addToCart } = useCart();
 
   const product = INITIAL_PRODUCTS.find((p) => p.id === id) || INITIAL_PRODUCTS[0];
@@ -171,20 +172,18 @@ export const ProductDetailPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Add to Cart CTA */}
+            {/* Request to Order CTA */}
             <div className="space-y-3 pt-2">
               <button
-                onClick={handleAddToCart}
-                className="w-full py-4 bg-[#b91c1c] text-white font-mono text-xs uppercase tracking-widest font-bold rounded shadow-accent-glow hover:bg-red-700 transition-colors flex items-center justify-center gap-2"
+                onClick={() => navigate(`/request-order?product=${product.id}&size=${selectedSize}&qty=${quantity}`)}
+                className="w-full py-4 bg-[#b91c1c] text-white font-mono text-xs uppercase tracking-widest font-bold rounded-xl shadow-accent-glow hover:bg-red-700 transition-all transform hover:scale-[1.01] flex items-center justify-center gap-3 text-sm"
               >
-                <ShoppingBag className="w-4 h-4" /> Add To Drop Cart
+                <ShoppingBag className="w-5 h-5" /> REQUEST TO ORDER
               </button>
 
-              {addedNotice && (
-                <div className="p-3 bg-emerald-950/80 border border-emerald-800 text-emerald-300 text-xs font-mono rounded text-center flex items-center justify-center gap-2 animate-fade-in">
-                  <Check className="w-4 h-4" /> Added {product.name} (Size {selectedSize}) to cart!
-                </div>
-              )}
+              <p className="text-[11px] font-mono text-[#a3a3a3] text-center">
+                NO PAYMENT REQUIRED NOW. OUR TEAM CONFIRMS VIA PHONE/WHATSAPP.
+              </p>
             </div>
 
             {/* Accordion Sections */}

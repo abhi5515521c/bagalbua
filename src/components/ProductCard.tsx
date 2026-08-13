@@ -55,12 +55,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         {/* Hover Quick Action Overlay Button */}
         <div className="absolute bottom-3 left-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <button
-            onClick={() => addToCart(product, 'L')}
+          <Link
+            to={`/request-order?product=${product.id}`}
             className="w-full py-2.5 bg-[#b91c1c] text-white font-mono text-xs uppercase tracking-widest rounded shadow-lg hover:bg-red-700 transition-colors flex items-center justify-center gap-2"
           >
-            <ShoppingBag className="w-4 h-4" /> Quick Add (Size L)
-          </button>
+            <ShoppingBag className="w-4 h-4" /> Request Order
+          </Link>
         </div>
       </div>
 

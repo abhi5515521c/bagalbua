@@ -138,10 +138,13 @@ export const Footer: React.FC = () => {
 
         </div>
 
-        {/* Bottom Bar: Copyright & Payment Badges */}
+        {/* Bottom Bar: Copyright & Manual Order Notice */}
         <div className="pt-8 border-t border-[#2a2a2a] flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center space-x-2 text-xs font-mono text-[#a3a3a3]">
-            <span>© {new Date().getFullYear()} BAGALBUA STREETWEAR CORP. ALL RIGHTS RESERVED.</span>
+          <div className="space-y-1 text-xs font-mono text-[#a3a3a3]">
+            <div>© {new Date().getFullYear()} BAGALBUA STREETWEAR CORP. ALL RIGHTS RESERVED.</div>
+            <div className="text-[11px] text-[#b91c1c] font-semibold">
+              * We currently confirm orders manually via phone/WhatsApp before payment.
+            </div>
           </div>
 
           {/* Payment Badges */}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider } from './context/AuthContext';
 import { GrainOverlay } from './components/GrainOverlay';
@@ -7,14 +7,13 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { SearchModal } from './components/SearchModal';
 import { AuthModal } from './components/AuthModal';
-import { CartDrawer } from './components/CartDrawer';
 
 import { HomePage } from './pages/HomePage';
 import { CollectionsPage } from './pages/CollectionsPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
-import { CartPage } from './pages/CartPage';
-import { CheckoutPage } from './pages/CheckoutPage';
+import { OrderRequestPage } from './pages/OrderRequestPage';
 import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
+import { AdminOrdersPage } from './pages/AdminOrdersPage';
 import { AccountPage } from './pages/AccountPage';
 import { AboutPage } from './pages/AboutPage';
 import { ShippingReturnsPage } from './pages/ShippingReturnsPage';
@@ -42,24 +41,26 @@ export const App: React.FC = () => {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/collections" element={<CollectionsPage />} />
                 <Route path="/product/:id" element={<ProductDetailPage />} />
-                <Route path="/cart" element={<CartPage />} />
-                <Route path="/checkout" element={<CheckoutPage />} />
+                <Route path="/request-order" element={<OrderRequestPage />} />
                 <Route path="/order-confirmation" element={<OrderConfirmationPage />} />
+                <Route path="/admin/orders" element={<AdminOrdersPage />} />
                 <Route path="/account" element={<AccountPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/shipping-returns" element={<ShippingReturnsPage />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                 <Route path="/terms" element={<TermsPage />} />
+                {/* Redirect legacy cart/checkout routes to request-order */}
+                <Route path="/cart" element={<Navigate to="/collections" replace />} />
+                <Route path="/checkout" element={<Navigate to="/request-order" replace />} />
               </Routes>
             </main>
 
             {/* Global Footer */}
             <Footer />
 
-            {/* Modals and Drawers */}
+            {/* Modals */}
             <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
             <AuthModal />
-            <CartDrawer />
 
           </div>
         </CartProvider>
