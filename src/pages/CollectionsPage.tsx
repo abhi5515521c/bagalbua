@@ -3,7 +3,6 @@ import { useSearchParams } from 'react-router-dom';
 import { Filter, SlidersHorizontal, Flame } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { INITIAL_PRODUCTS } from '../lib/mockData';
-import type { Product } from '../types';
 
 export const CollectionsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();

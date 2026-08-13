@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { CreditCard, ShieldCheck, Truck, Lock, User, MapPin, Phone, Mail } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { CreditCard, ShieldCheck, User, MapPin } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { initiateRazorpayPayment } from '../lib/razorpay';

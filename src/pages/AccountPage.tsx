@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Package, MapPin, User, LogOut, Plus, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { Package, MapPin, User, LogOut, Plus, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { dbService } from '../lib/supabase';
 import type { Order, Address } from '../types';

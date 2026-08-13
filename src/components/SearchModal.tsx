@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, X, Flame } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { INITIAL_PRODUCTS } from '../lib/mockData';
 

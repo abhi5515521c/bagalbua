@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Truck, RefreshCw, AlertCircle, Clock } from 'lucide-react';
+import { Truck, RefreshCw, Clock } from 'lucide-react';
 
 export const ShippingReturnsPage: React.FC = () => {
   useEffect(() => {

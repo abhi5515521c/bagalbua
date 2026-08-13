@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ShieldCheck, Truck, RotateCcw, ChevronDown, Plus, Minus, ShoppingBag, Flame, Sparkles, Check } from 'lucide-react';
+import { ChevronDown, Plus, Minus, ShoppingBag, Flame, Sparkles, Check } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { INITIAL_PRODUCTS } from '../lib/mockData';
 import type { Product, SizeOption } from '../types';

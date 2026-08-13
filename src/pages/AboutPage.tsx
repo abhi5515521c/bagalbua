@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Flame, Award, Sparkles } from 'lucide-react';
+import { ShieldCheck, Flame, Award } from 'lucide-react';
 
 export const AboutPage: React.FC = () => {
   return (
