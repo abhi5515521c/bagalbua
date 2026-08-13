@@ -450,7 +450,7 @@ export const OrderRequestPage: React.FC = () => {
               disabled={isSubmitting}
               className="w-full sm:w-auto px-10 py-4 bg-[#b91c1c] text-white font-mono text-xs uppercase tracking-widest font-bold rounded-xl hover:bg-red-700 transition-colors shadow-lg flex items-center justify-center gap-3 disabled:opacity-50"
             >
-              {isSubmitting ? 'SUBMITTING REQUEST...' : 'SUBMIT REQUEST'} <Send className="w-4 h-4" />
+              {isSubmitting ? 'PROCESSING...' : 'JOIN THE FAN MOMENT'} <Send className="w-4 h-4" />
             </button>
           </div>
 
