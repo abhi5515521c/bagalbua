@@ -84,28 +84,18 @@ export const HomePage: React.FC = () => {
       )}
 
       {/* 1. HERO SECTION */}
-      <section className="relative w-full h-[75vh] md:h-auto md:aspect-video flex items-center justify-center bg-black overflow-hidden">
-        {/* Universal 16:9 Video Container */}
-        <div className="absolute inset-0 z-0">
-          <div 
-            className="w-full h-full"
-            dangerouslySetInnerHTML={{
-              __html: `
-                <video
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  class="w-full h-full object-cover object-center"
-                >
-                  <source src="/heero.mp4" type="video/mp4" />
-                </video>
-              `
-            }}
+      <section className="relative w-full h-[65vh] md:h-[85vh] flex items-center justify-center bg-[#0a0a0a] overflow-hidden">
+        {/* Responsive Image Container with Perfect Padding */}
+        <div className="absolute inset-0 z-0 flex items-center justify-center w-full h-full p-4 sm:p-8 lg:p-16">
+          <img
+            src="/herosd.png"
+            alt="BAGALBUA Hero Collection"
+            className="w-full h-full object-contain object-center drop-shadow-2xl"
           />
-          {/* Smooth Bottom Transition */}
-          <div className="absolute inset-x-0 bottom-0 h-8 sm:h-16 lg:h-24 bg-gradient-to-t from-[#0a0a0a] to-transparent pointer-events-none" />
         </div>
+        
+        {/* Smooth Bottom Transition */}
+        <div className="absolute inset-x-0 bottom-0 h-24 sm:h-32 bg-gradient-to-t from-[#0a0a0a] to-transparent pointer-events-none z-10" />
 
         {/* Minimal Glassmorphism Floating CTA Button */}
         <div className="absolute bottom-3 sm:bottom-6 lg:bottom-10 z-20 flex justify-center w-full px-4">
