@@ -111,13 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               </button>
             )}
 
-            <Link
-              to="/admin/orders"
-              title="Team Orders Admin"
-              className="px-3 py-1.5 bg-[#141414] border border-[#2a2a2a] rounded text-[10px] font-mono uppercase text-[#a3a3a3] hover:border-[#b91c1c] hover:text-white transition-colors"
-            >
-              ADMIN
-            </Link>
+
 
             {/* Mobile Hamburger Toggle */}
             <button
