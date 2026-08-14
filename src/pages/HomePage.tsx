@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Send, ArrowRight, Sparkles, X } from 'lucide-react';
 import { dbService } from '../lib/supabase';
@@ -7,6 +7,17 @@ import { ProductCard } from '../components/ProductCard';
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.defaultMuted = true;
+      videoRef.current.muted = true;
+      // Try to play manually to bypass some mobile restrictions
+      videoRef.current.play().catch(e => console.log('Video play blocked by browser:', e));
+    }
+  }, []);
+
   const [showDiscountModal, setShowDiscountModal] = useState<boolean>(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState<string | null>(null);
@@ -83,14 +94,15 @@ export const HomePage: React.FC = () => {
       )}
 
       {/* 1. HERO SECTION */}
-      <section className="relative w-full aspect-video flex items-center justify-center bg-black overflow-hidden">
+      <section className="relative w-full h-[75vh] md:h-auto md:aspect-video flex items-center justify-center bg-black overflow-hidden">
         {/* Universal 16:9 Video Container */}
         <div className="absolute inset-0 z-0">
           <video
-            autoPlay
-            loop
-            muted
-            playsInline
+            ref={videoRef}
+            autoPlay={true}
+            loop={true}
+            muted={true}
+            playsInline={true}
             className="w-full h-full object-cover object-center"
           >
             <source src="/heero.mp4" type="video/mp4" />
