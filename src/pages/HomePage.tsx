@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Send, ArrowRight, Sparkles, X } from 'lucide-react';
 import { dbService } from '../lib/supabase';
@@ -7,16 +7,6 @@ import { ProductCard } from '../components/ProductCard';
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.defaultMuted = true;
-      videoRef.current.muted = true;
-      // Try to play manually to bypass some mobile restrictions
-      videoRef.current.play().catch(e => console.log('Video play blocked by browser:', e));
-    }
-  }, []);
 
   const [showDiscountModal, setShowDiscountModal] = useState<boolean>(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -97,16 +87,22 @@ export const HomePage: React.FC = () => {
       <section className="relative w-full h-[75vh] md:h-auto md:aspect-video flex items-center justify-center bg-black overflow-hidden">
         {/* Universal 16:9 Video Container */}
         <div className="absolute inset-0 z-0">
-          <video
-            ref={videoRef}
-            autoPlay={true}
-            loop={true}
-            muted={true}
-            playsInline={true}
-            className="w-full h-full object-cover object-center"
-          >
-            <source src="/heero.mp4" type="video/mp4" />
-          </video>
+          <div 
+            className="w-full h-full"
+            dangerouslySetInnerHTML={{
+              __html: `
+                <video
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  class="w-full h-full object-cover object-center"
+                >
+                  <source src="/heero.mp4" type="video/mp4" />
+                </video>
+              `
+            }}
+          />
           {/* Smooth Bottom Transition */}
           <div className="absolute inset-x-0 bottom-0 h-8 sm:h-16 lg:h-24 bg-gradient-to-t from-[#0a0a0a] to-transparent pointer-events-none" />
         </div>
