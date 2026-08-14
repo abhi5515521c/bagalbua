@@ -85,34 +85,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
 
           {/* Desktop Right Action Icons */}
           <div className="flex items-center space-x-5">
-            <button
-              onClick={onOpenSearch}
-              aria-label="Search Catalog"
-              className="p-2 text-[#a3a3a3] hover:text-white transition-colors"
-            >
-              <Search className="w-5 h-5" />
-            </button>
-
-            {isAuthenticated ? (
-              <Link
-                to="/account"
-                aria-label="Account Dashboard"
-                className="p-2 text-[#a3a3a3] hover:text-[#b91c1c] transition-colors"
-              >
-                <User className="w-5 h-5" />
-              </Link>
-            ) : (
-              <button
-                onClick={openAuthModal}
-                aria-label="Sign In"
-                className="p-2 text-[#a3a3a3] hover:text-white transition-colors"
-              >
-                <User className="w-5 h-5" />
-              </button>
-            )}
-
-
-
             {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
