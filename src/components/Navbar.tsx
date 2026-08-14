@@ -66,28 +66,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               Shop All
             </Link>
             <Link
-              to="/collections?tier=TEAM%20OG"
+              to="/collections?tier=BAGALBUA%20CLASSIC"
               className={`text-xs font-semibold uppercase tracking-widest hover:text-[#b91c1c] transition-colors ${
-                location.search.includes('TEAM%20OG') ? 'text-[#b91c1c]' : 'text-[#a3a3a3]'
+                location.search.includes('BAGALBUA%20CLASSIC') ? 'text-[#b91c1c]' : 'text-[#a3a3a3]'
               }`}
             >
-              Team OG
-            </Link>
-            <Link
-              to="/collections?tier=TEAM%20PANJA"
-              className={`text-xs font-semibold uppercase tracking-widest hover:text-[#b91c1c] transition-colors ${
-                location.search.includes('TEAM%20PANJA') ? 'text-[#b91c1c]' : 'text-[#a3a3a3]'
-              }`}
-            >
-              Team Panja
-            </Link>
-            <Link
-              to="/collections?tier=TEAM%20PK"
-              className={`text-xs font-semibold uppercase tracking-widest hover:text-[#b91c1c] transition-colors ${
-                location.search.includes('TEAM%20PK') ? 'text-[#b91c1c]' : 'text-[#a3a3a3]'
-              }`}
-            >
-              Team PK
+              BAGALBUA CLASSIC
             </Link>
             <Link
               to="/about"
@@ -95,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
                 location.pathname === '/about' ? 'text-[#b91c1c]' : 'text-[#a3a3a3]'
               }`}
             >
-              Brand Story
+              Policies & Terms
             </Link>
           </nav>
 
@@ -164,28 +148,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               SHOP ALL TEES
             </Link>
             <Link
-              to="/collections?tier=TEAM%20OG"
+              to="/collections?tier=BAGALBUA%20CLASSIC"
               className="block font-heading text-2xl sm:text-3xl tracking-widest text-[#b91c1c] hover:text-white"
             >
-              TEAM OG
-            </Link>
-            <Link
-              to="/collections?tier=TEAM%20PANJA"
-              className="block font-heading text-2xl sm:text-3xl tracking-widest text-[#b91c1c] hover:text-white"
-            >
-              TEAM PANJA
-            </Link>
-            <Link
-              to="/collections?tier=TEAM%20PK"
-              className="block font-heading text-2xl sm:text-3xl tracking-widest text-[#b91c1c] hover:text-white"
-            >
-              TEAM PK
+              BAGALBUA CLASSIC
             </Link>
             <Link
               to="/about"
               className="block font-heading text-2xl sm:text-3xl tracking-widest text-[#a3a3a3] hover:text-white"
             >
-              THE BRAND
+              POLICIES & TERMS
             </Link>
           </div>
 

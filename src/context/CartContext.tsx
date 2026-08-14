@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { CartItem, Product, SizeOption } from '../types';
+import { INITIAL_PRODUCTS } from '../lib/mockData';
 
 interface CartContextType {
   cart: CartItem[];
@@ -8,6 +9,7 @@ interface CartContextType {
   removeFromCart: (productId: string, selectedSize: SizeOption) => void;
   updateQuantity: (productId: string, selectedSize: SizeOption, quantity: number) => void;
   clearCart: () => void;
+  resetToAllProducts: () => void;
   toggleCart: () => void;
   closeCart: () => void;
   openCart: () => void;
@@ -23,16 +25,30 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const LOCAL_STORAGE_CART_KEY = 'studio_drop_cart';
+const LOCAL_STORAGE_CART_KEY = 'studio_drop_cart_v11';
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem(LOCAL_STORAGE_CART_KEY);
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
+      if (saved) {
+        const parsed: CartItem[] = JSON.parse(saved);
+        const parsedIds = new Set(parsed.map((item) => item.product.id));
+        const hasAll11 = INITIAL_PRODUCTS.every((p) => parsedIds.has(p.id));
+        if (hasAll11 && parsed.length === INITIAL_PRODUCTS.length) {
+          return parsed;
+        }
+      }
+    } catch (e) {
+      console.error('Failed to load cart from localStorage', e);
     }
+    // Default: Add all 11 products to cart
+    return INITIAL_PRODUCTS.map((prod) => ({
+      product: prod,
+      selectedSize: 'L' as SizeOption,
+      selectedColor: 'BLACK',
+      quantity: 1
+    }));
   });
 
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -96,6 +112,16 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setDiscountRate(0);
   };
 
+  const resetToAllProducts = () => {
+    const allProductsCart: CartItem[] = INITIAL_PRODUCTS.map((prod) => ({
+      product: prod,
+      selectedSize: 'L' as SizeOption,
+      selectedColor: 'BLACK',
+      quantity: 1
+    }));
+    setCart(allProductsCart);
+  };
+
   const toggleCart = () => setIsCartOpen((prev) => !prev);
   const closeCart = () => setIsCartOpen(false);
   const openCart = () => setIsCartOpen(true);
@@ -130,6 +156,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         removeFromCart,
         updateQuantity,
         clearCart,
+        resetToAllProducts,
         toggleCart,
         closeCart,
         openCart,

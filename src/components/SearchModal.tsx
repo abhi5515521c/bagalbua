@@ -87,7 +87,10 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                   <p className="text-xs text-[#a3a3a3] line-clamp-1">{product.description}</p>
                 </div>
                 <div className="text-right">
-                  <div className="font-heading text-lg text-white">₹{product.price_inr.toLocaleString('en-IN')}</div>
+                  <div className="flex items-center gap-1.5 justify-end">
+                    <span className="font-heading text-lg text-white">₹{product.price_inr.toLocaleString('en-IN')}</span>
+                    <span className="text-xs font-mono text-[#a3a3a3] line-through">₹{(product.original_price_inr || 799).toLocaleString('en-IN')}</span>
+                  </div>
                   <div className="text-[10px] font-mono text-[#a3a3a3]">{product.edition_tier} Tier</div>
                 </div>
               </Link>

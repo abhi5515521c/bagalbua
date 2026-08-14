@@ -38,11 +38,11 @@ export const ProductDetailPage: React.FC = () => {
   const availableSizes: SizeOption[] = ['S', 'M', 'L', 'XL', 'XXL'];
 
   return (
-    <div className="pt-24 pb-20 bg-[#0a0a0a]">
+    <div className="pt-24 sm:pt-28 pb-16 sm:pb-20 bg-[#0a0a0a]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Breadcrumb */}
-        <nav className="flex items-center space-x-2 text-xs font-mono text-[#a3a3a3] mb-8">
+        <nav className="flex items-center space-x-2 text-xs font-mono text-[#a3a3a3] mb-6 sm:mb-8 overflow-x-auto whitespace-nowrap pb-1">
           <Link to="/" className="hover:text-white">Home</Link>
           <span>/</span>
           <Link to="/collections" className="hover:text-white">Collections</Link>
@@ -51,7 +51,7 @@ export const ProductDetailPage: React.FC = () => {
         </nav>
 
         {/* Main Product Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           
           {/* LEFT: Image Gallery (7 Cols) */}
           <div className="lg:col-span-7 space-y-4">
@@ -109,6 +109,9 @@ export const ProductDetailPage: React.FC = () => {
               <div className="flex items-baseline space-x-3 mt-3">
                 <span className="font-heading text-4xl text-[#b91c1c]">
                   ₹{product.price_inr.toLocaleString('en-IN')}
+                </span>
+                <span className="text-xl font-mono text-[#a3a3a3] line-through">
+                  ₹{(product.original_price_inr || 799).toLocaleString('en-IN')}
                 </span>
                 <span className="text-xs font-mono text-[#a3a3a3]">INR (Tax Included)</span>
               </div>
@@ -215,7 +218,7 @@ export const ProductDetailPage: React.FC = () => {
             {/* Pre-Order Now CTA */}
             <div className="space-y-3 pt-2">
               <button
-                onClick={() => navigate(`/request-order?product=${product.id}&size=${selectedSize}&qty=${quantity}`)}
+                onClick={() => navigate(`/request-order?product=${product.id}&size=${selectedSize}&qty=${quantity}&from=preorder`)}
                 className="w-full py-4 bg-[#b91c1c] text-white font-mono text-xs uppercase tracking-widest font-bold rounded-xl shadow-accent-glow hover:bg-red-700 transition-all transform hover:scale-[1.01] flex items-center justify-center gap-3 text-sm"
               >
                 <ShoppingBag className="w-5 h-5" /> PRE-ORDER NOW

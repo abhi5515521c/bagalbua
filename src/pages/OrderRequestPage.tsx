@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Send, CheckCircle2, ShieldCheck, Truck, Package, MessageSquare } from 'lucide-react';
+import { ArrowLeft, Send, CheckCircle2, ShieldCheck, Truck, Package, MessageSquare, Sparkles, X, ArrowRight, ChevronDown, Check } from 'lucide-react';
 import { INITIAL_PRODUCTS } from '../lib/mockData';
 import { dbService } from '../lib/supabase';
 import type { SizeOption, Product } from '../types';
@@ -20,6 +20,15 @@ export const OrderRequestPage: React.FC = () => {
   const [size, setSize] = useState<SizeOption>(initialSize);
   const [color, setColor] = useState<string>(initialColor);
   const [quantity, setQuantity] = useState<number>(initialQty);
+  const [isProductDropdownOpen, setIsProductDropdownOpen] = useState<boolean>(false);
+
+  // Early Bird 25% Discount Modal State
+  const [showDiscountModal, setShowDiscountModal] = useState<boolean>(searchParams.get('from') === 'preorder' || true);
+  const [hasUnlockedDiscount, setHasUnlockedDiscount] = useState<boolean>(true);
+
+  const discountedUnitPrice = Math.round(selectedProduct.price_inr * 0.75);
+  const effectiveUnitPrice = hasUnlockedDiscount ? discountedUnitPrice : selectedProduct.price_inr;
+  const totalPrice = effectiveUnitPrice * quantity;
 
   // Form inputs
   const [fullName, setFullName] = useState('');
@@ -117,7 +126,7 @@ export const OrderRequestPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-28 pb-20 bg-[#0a0a0a] min-h-screen">
+    <div className="pt-24 sm:pt-28 pb-16 sm:pb-20 bg-[#0a0a0a] min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Navigation back */}
@@ -144,7 +153,7 @@ export const OrderRequestPage: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-8">
           
           {/* Section 1: Selected Garment & Variant */}
-          <div className="bg-[#141414] border border-[#2a2a2a] rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="bg-[#141414] border border-[#2a2a2a] rounded-2xl p-5 sm:p-8 space-y-6">
             <h2 className="text-sm font-mono text-[#b91c1c] uppercase tracking-widest font-bold flex items-center gap-2 border-b border-[#2a2a2a] pb-3">
               <Package className="w-4 h-4" /> 1. Selected Garment & Details
             </h2>
@@ -162,8 +171,8 @@ export const OrderRequestPage: React.FC = () => {
                   alt={`${selectedProduct.name} ${color}`}
                   className="w-full h-full object-cover object-center transition-all duration-300"
                 />
-                <span className="absolute top-2 right-2 px-2 py-0.5 bg-[#b91c1c] text-white font-mono text-[10px] font-bold rounded">
-                  ₹{selectedProduct.price_inr}
+                <span className="absolute top-2 right-2 px-2 py-0.5 bg-[#b91c1c] text-white font-mono text-[10px] font-bold rounded flex items-center gap-1">
+                  ₹{selectedProduct.price_inr} <span className="line-through text-white/70">₹{selectedProduct.original_price_inr || 799}</span>
                 </span>
                 <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-black/80 backdrop-blur-sm border border-white/20 text-white font-mono text-[10px] font-bold rounded uppercase">
                   {color}
@@ -173,22 +182,58 @@ export const OrderRequestPage: React.FC = () => {
               {/* Product & Variant Pickers */}
               <div className="md:col-span-2 space-y-4">
                 
-                {/* Product Dropdown */}
-                <div>
+                {/* Minimal Creative Custom Product Selector Dropdown */}
+                <div className="relative">
                   <label className="block text-xs font-mono text-[#a3a3a3] uppercase tracking-wider mb-2">
                     Selected Drop Garment *
                   </label>
-                  <select
-                    value={selectedProduct.id}
-                    onChange={(e) => handleProductChange(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg text-white text-xs font-mono focus:border-[#b91c1c] focus:outline-none cursor-pointer uppercase"
+                  
+                  {/* Dropdown Trigger Button */}
+                  <button
+                    type="button"
+                    onClick={() => setIsProductDropdownOpen(!isProductDropdownOpen)}
+                    className="w-full px-4 py-3 bg-[#0a0a0a] border border-[#2a2a2a] hover:border-[#b91c1c]/60 rounded-xl text-white text-xs font-mono font-bold flex items-center justify-between gap-3 transition-all cursor-pointer shadow-inner uppercase tracking-wide group"
                   >
-                    {INITIAL_PRODUCTS.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name} — ₹{p.price_inr} ({p.edition_tier})
-                      </option>
-                    ))}
-                  </select>
+                    <span className="truncate text-left text-white group-hover:text-[#b91c1c] transition-colors">
+                      {selectedProduct.name}
+                    </span>
+                    <ChevronDown className={`w-4 h-4 text-[#a3a3a3] group-hover:text-white transition-transform duration-200 shrink-0 ${isProductDropdownOpen ? 'rotate-180 text-[#b91c1c]' : ''}`} />
+                  </button>
+
+                  {/* Creative Dropdown Menu Panel */}
+                  {isProductDropdownOpen && (
+                    <>
+                      {/* Backdrop overlay */}
+                      <div 
+                        className="fixed inset-0 z-30" 
+                        onClick={() => setIsProductDropdownOpen(false)} 
+                      />
+                      
+                      <div className="absolute left-0 right-0 top-full mt-2 z-40 bg-[#141414] border border-[#2a2a2a] rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.8)] overflow-hidden max-h-64 overflow-y-auto divide-y divide-[#1f1f1f] backdrop-blur-md animate-fade-in custom-scrollbar">
+                        {INITIAL_PRODUCTS.map((p) => {
+                          const isSelected = p.id === selectedProduct.id;
+                          return (
+                            <button
+                              key={p.id}
+                              type="button"
+                              onClick={() => {
+                                handleProductChange(p.id);
+                                setIsProductDropdownOpen(false);
+                              }}
+                              className={`w-full px-4 py-3 text-left text-xs font-mono uppercase tracking-wide flex items-center justify-between transition-all ${
+                                isSelected
+                                  ? 'bg-[#b91c1c]/15 text-[#b91c1c] font-bold border-l-4 border-[#b91c1c]'
+                                  : 'text-[#d4d4d4] hover:bg-[#1f1f1f] hover:text-white'
+                              }`}
+                            >
+                              <span className="truncate">{p.name}</span>
+                              {isSelected && <Check className="w-3.5 h-3.5 text-[#b91c1c] shrink-0 ml-2" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  )}
                 </div>
 
                 {/* Size & Color Selectors */}
@@ -260,7 +305,7 @@ export const OrderRequestPage: React.FC = () => {
           </div>
 
           {/* Section 2: Contact Information */}
-          <div className="bg-[#141414] border border-[#2a2a2a] rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="bg-[#141414] border border-[#2a2a2a] rounded-2xl p-5 sm:p-8 space-y-6">
             <h2 className="text-sm font-mono text-[#b91c1c] uppercase tracking-widest font-bold flex items-center gap-2 border-b border-[#2a2a2a] pb-3">
               <MessageSquare className="w-4 h-4" /> 2. Contact Information
             </h2>
@@ -346,7 +391,7 @@ export const OrderRequestPage: React.FC = () => {
           </div>
 
           {/* Section 3: Delivery Address */}
-          <div className="bg-[#141414] border border-[#2a2a2a] rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="bg-[#141414] border border-[#2a2a2a] rounded-2xl p-5 sm:p-8 space-y-6">
             <h2 className="text-sm font-mono text-[#b91c1c] uppercase tracking-widest font-bold flex items-center gap-2 border-b border-[#2a2a2a] pb-3">
               <Truck className="w-4 h-4" /> 3. Delivery Shipping Address
             </h2>
@@ -446,12 +491,17 @@ export const OrderRequestPage: React.FC = () => {
           )}
 
           {/* Action Submit */}
-          <div className="bg-[#141414] border border-[#2a2a2a] rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="bg-[#141414] border border-[#2a2a2a] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             <div>
               <span className="text-xs font-mono text-[#a3a3a3] uppercase">TOTAL ESTIMATE</span>
-              <div className="text-2xl font-bold font-mono text-white">
-                ₹{(selectedProduct.price_inr * quantity).toLocaleString('en-IN')}
-                <span className="text-xs font-normal text-[#a3a3a3] ml-2">(Pay upon team verification)</span>
+              <div className="text-2xl font-bold font-mono text-white flex items-baseline gap-2.5">
+                <span className="text-[#a3a3a3] font-mono text-base line-through">
+                  ₹{((selectedProduct.original_price_inr || (selectedProduct.price_inr === 699 ? 899 : 799)) * quantity).toLocaleString('en-IN')}
+                </span>
+                <span className="text-white font-bold text-3xl font-mono">
+                  ₹{(selectedProduct.price_inr * quantity).toLocaleString('en-IN')}
+                </span>
+                <span className="text-xs font-normal text-[#a3a3a3] ml-1">(Pay upon team verification)</span>
               </div>
             </div>
 

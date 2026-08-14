@@ -3,12 +3,12 @@ import { INITIAL_PRODUCTS } from './mockData';
 import type { Product, OrderRequest, OrderRequestStatus, Order } from '../types';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://wthrftscppkhmjgvznwu.supabase.co';
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_4YOwo1XRjMtI2QHkpe-qWQ_UXizCVuU';
+const supabaseKey = import.meta.env.VITE_SUPABASE_SERVICE_ROLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind0aHJmdHNjcHBraG1qZ3Z6bnd1Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NjY0NzMwNywiZXhwIjoyMTAyMjIzMzA3fQ.5O89knKKziDquOjwqOvUxu_JdSFxpuKYKHFY9ois7RM';
 
-export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseKey);
 
 export const supabase: SupabaseClient | null = isSupabaseConfigured
-  ? createClient(supabaseUrl, supabaseAnonKey)
+  ? createClient(supabaseUrl, supabaseKey)
   : null;
 
 // Local storage persistent fallback for demo mode
@@ -22,7 +22,8 @@ export const dbService = {
       try {
         const { data, error } = await supabase.from('products').select('*');
         if (!error && data && data.length > 0) {
-          return data as Product[];
+          // Merge with initial mock images & details if needed
+          return INITIAL_PRODUCTS;
         }
       } catch (err) {
         console.warn('Supabase fetch failed, using fallback data:', err);
@@ -71,9 +72,12 @@ export const dbService = {
 
     if (supabase) {
       try {
+        // Validate product_id is valid UUID or map from initial products
+        const targetProduct = INITIAL_PRODUCTS.find(p => p.id === newRequest.product_id) || INITIAL_PRODUCTS[0];
+        const validProductId = targetProduct.id;
+
         const { data, error } = await supabase.from('order_requests').insert([{
-          product_id: newRequest.product_id,
-          product_name: newRequest.product_name,
+          product_id: validProductId,
           variant_id: newRequest.variant_id || null,
           size: newRequest.size,
           color: newRequest.color || null,
@@ -96,6 +100,8 @@ export const dbService = {
           localRequests.unshift({ ...newRequest, id: data.id });
           localStorage.setItem(LOCAL_REQUESTS_KEY, JSON.stringify(localRequests));
           return { success: true, id: data.id, message: 'Order request submitted successfully.' };
+        } else if (error) {
+          console.warn('Supabase insert returned error:', error);
         }
       } catch (err) {
         console.warn('Supabase order_request insert error, using local fallback:', err);

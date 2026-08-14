@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Filter, SlidersHorizontal } from 'lucide-react';
+import { Filter, SlidersHorizontal, Sparkles, CheckCircle2, X, Flame, ArrowRight } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { INITIAL_PRODUCTS } from '../lib/mockData';
 
@@ -10,6 +10,18 @@ export const CollectionsPage: React.FC = () => {
 
   const [selectedTier, setSelectedTier] = useState<string>(initialTier);
   const [sortBy, setSortBy] = useState<'featured' | 'price-low' | 'price-high' | 'newest'>('featured');
+
+  // Early Bird 25% Discount Modal & Banner State
+  const hasClaimedInSession = !!sessionStorage.getItem('bagalbua_discount_claimed');
+  const isPreorderFlow = (searchParams.get('from') === 'preorder' || searchParams.get('discount') === '25') && !hasClaimedInSession;
+  const [showDiscountModal, setShowDiscountModal] = useState<boolean>(isPreorderFlow);
+  const [hasUnlockedDiscount, setHasUnlockedDiscount] = useState<boolean>(hasClaimedInSession || isPreorderFlow);
+
+  const handleClaimDiscount = () => {
+    sessionStorage.setItem('bagalbua_discount_claimed', 'true');
+    setHasUnlockedDiscount(true);
+    setShowDiscountModal(false);
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -49,12 +61,27 @@ export const CollectionsPage: React.FC = () => {
     setSearchParams(searchParams);
   };
 
-  const categories = ['ALL', 'TEAM OG', 'TEAM PANJA', 'TEAM PK'];
+  const categories = ['ALL', 'BAGALBUA CLASSIC'];
 
   return (
-    <div className="pt-28 pb-20 bg-[#0a0a0a] min-h-screen">
+    <div className="pt-24 sm:pt-28 pb-16 sm:pb-20 bg-[#0a0a0a] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
+        {/* Unlocked Discount Banner on Shop All Page */}
+        {hasUnlockedDiscount && (
+          <div className="mb-6 p-4 bg-emerald-950/60 border border-emerald-700/60 rounded-xl flex items-center justify-between gap-4 text-emerald-300 font-mono text-xs shadow-lg animate-fade-in">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span>
+                <strong className="text-white uppercase font-bold">25% EARLY BIRD DISCOUNT UNLOCKED!</strong> All prices below reflect your 25% savings.
+              </span>
+            </div>
+            <span className="px-2.5 py-1 bg-emerald-500/20 border border-emerald-500/40 text-white font-bold rounded uppercase">
+              SLOT #7 / 50 CLAIMED
+            </span>
+          </div>
+        )}
+
         {/* Header */}
         <div className="mb-10 border-b border-[#2a2a2a] pb-6">
           <span className="text-xs font-mono text-[#b91c1c] uppercase tracking-widest">ARCHIVAL CATALOG</span>
@@ -62,17 +89,17 @@ export const CollectionsPage: React.FC = () => {
             DROP 01 <span className="text-[#b91c1c]">COLLECTIONS</span>
           </h1>
           <p className="text-sm text-[#a3a3a3] font-sans max-w-xl mt-2">
-            Explore 180-260 GSM heavyweight street tees across TEAM OG, TEAM PANJA, and TEAM PK.
+            Explore 180-260 GSM heavyweight street tees featuring BAGALBUA CLASSIC.
           </p>
         </div>
 
         {/* Filter and Sort Bar */}
         <div className="bg-[#141414] border border-[#2a2a2a] rounded-xl p-4 mb-10 flex flex-col md:flex-row items-center justify-between gap-4">
           
-          {/* Team Filter Pills */}
+          {/* Section Filter Pills */}
           <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
             <span className="text-xs font-mono text-[#a3a3a3] uppercase mr-2 flex items-center gap-1">
-              <Filter className="w-3.5 h-3.5 text-[#b91c1c]" /> TEAM CATEGORIES:
+              <Filter className="w-3.5 h-3.5 text-[#b91c1c]" /> SECTIONS:
             </span>
             {categories.map((tier) => {
               const isActive = selectedTier.toUpperCase() === tier.toUpperCase();
@@ -119,7 +146,7 @@ export const CollectionsPage: React.FC = () => {
               onClick={() => handleTierFilter('ALL')}
               className="text-[#b91c1c] hover:underline uppercase font-bold"
             >
-              CLEAR TEAM FILTER ×
+              CLEAR SECTION FILTER ×
             </button>
           )}
         </div>
@@ -133,7 +160,7 @@ export const CollectionsPage: React.FC = () => {
           </div>
         ) : (
           <div className="text-center py-20 bg-[#141414] rounded-2xl border border-[#2a2a2a]">
-            <p className="text-lg font-mono text-[#a3a3a3]">NO GARMENTS FOUND FOR THIS TEAM CATEGORY.</p>
+            <p className="text-lg font-mono text-[#a3a3a3]">NO GARMENTS FOUND FOR THIS SECTION.</p>
             <button
               onClick={() => handleTierFilter('ALL')}
               className="mt-4 px-6 py-2.5 bg-[#b91c1c] text-white text-xs font-mono uppercase tracking-widest font-bold rounded hover:bg-red-700 transition-colors"

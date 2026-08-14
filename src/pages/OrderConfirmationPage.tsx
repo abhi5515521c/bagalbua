@@ -103,14 +103,7 @@ export const OrderConfirmationPage: React.FC = () => {
           )}
 
           {/* Action Buttons */}
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              onClick={handlePrint}
-              className="w-full sm:w-auto px-6 py-3 bg-[#0a0a0a] border border-[#2a2a2a] text-white font-mono text-xs uppercase tracking-widest rounded hover:border-white transition-colors flex items-center justify-center gap-2"
-            >
-              <Printer className="w-4 h-4" /> Print Request Invoice
-            </button>
-
+          <div className="pt-4 flex items-center justify-center">
             <Link
               to="/collections"
               className="w-full sm:w-auto px-8 py-3 bg-[#b91c1c] text-white font-mono text-xs uppercase tracking-widest font-bold rounded hover:bg-red-700 transition-colors shadow-lg flex items-center justify-center gap-2"

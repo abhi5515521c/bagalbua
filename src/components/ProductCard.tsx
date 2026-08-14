@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, Flame, Sparkles, AlertCircle } from 'lucide-react';
+import { ShoppingBag, Flame, Sparkles } from 'lucide-react';
 import type { Product } from '../types';
 import { useCart } from '../context/CartContext';
 
@@ -22,6 +22,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     }
   };
 
+  const backMockupImage = product.images.find((img) => img.toLowerCase().includes('back')) || product.images[0];
+
   return (
     <div className="group relative bg-[#141414] border border-[#2a2a2a] rounded-lg overflow-hidden transition-all duration-300 hover:border-[#b91c1c]/60 hover:shadow-accent-glow hover:-translate-y-1.5 flex flex-col justify-between">
       
@@ -29,7 +31,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0a0a0a]">
         <Link to={`/product/${product.id}`} className="block w-full h-full">
           <img
-            src={product.images[0]}
+            src={backMockupImage}
             alt={product.name}
             loading="lazy"
             className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -39,27 +41,21 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         </Link>
 
         {/* Top Floating Badges */}
-        <div className="absolute top-3 left-3 right-3 flex justify-between items-center z-10 pointer-events-none">
-          <span className={`px-2.5 py-1 text-[10px] uppercase font-mono font-bold tracking-widest border rounded shadow-md flex items-center gap-1 ${getTierColor(product.edition_tier)}`}>
-            {product.edition_tier === 'Limited' && <Flame className="w-3 h-3 text-white animate-pulse" />}
-            {product.edition_tier === 'Deluxe' && <Sparkles className="w-3 h-3 text-[#b91c1c]" />}
-            {product.edition_tier} Edition
-          </span>
-
-          {product.stock_count <= 10 && (
-            <span className="px-2 py-0.5 text-[10px] font-mono font-semibold bg-red-950/80 text-red-300 border border-red-800/60 rounded flex items-center gap-1 animate-pulse">
-              <AlertCircle className="w-3 h-3" /> Only {product.stock_count} Left
+        {product.is_limited && (
+          <div className="absolute top-3 left-3 flex items-center z-10 pointer-events-none">
+            <span className="px-2.5 py-1 text-[10px] uppercase font-mono font-bold tracking-widest border rounded shadow-md flex items-center gap-1 bg-[#b91c1c] text-white border-[#b91c1c]">
+              <Flame className="w-3 h-3 text-white animate-pulse" /> Limited Stock
             </span>
-          )}
-        </div>
+          </div>
+        )}
 
-        {/* Hover Quick Action Overlay Button */}
-        <div className="absolute bottom-3 left-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        {/* Hover Quick Action Overlay Button — Always visible on touch mobile, hover on desktop */}
+        <div className="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3 right-2.5 sm:right-3 z-10 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">
           <Link
-            to={`/request-order?product=${product.id}`}
-            className="w-full py-2.5 bg-[#b91c1c] text-white font-mono text-xs uppercase tracking-widest rounded shadow-lg hover:bg-red-700 transition-colors flex items-center justify-center gap-2 font-bold"
+            to={`/request-order?product=${product.id}&from=preorder`}
+            className="w-full py-2 sm:py-2.5 bg-[#b91c1c] text-white font-mono text-[11px] sm:text-xs uppercase tracking-widest rounded shadow-lg hover:bg-red-700 transition-colors flex items-center justify-center gap-1.5 font-bold"
           >
-            <ShoppingBag className="w-4 h-4" /> Pre-Order Now
+            <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Pre-Order Now
           </Link>
         </div>
       </div>
@@ -77,17 +73,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               {product.name}
             </h3>
           </Link>
-
-          <p className="text-xs text-[#a3a3a3] line-clamp-2 mt-1.5 leading-relaxed font-sans">
-            {product.description}
-          </p>
         </div>
 
         <div className="mt-4 pt-3 border-t border-[#2a2a2a] flex items-center justify-between">
-          <div className="flex items-baseline gap-1.5">
+          <div className="flex items-baseline gap-2">
             <span className="text-xs font-mono text-[#a3a3a3]">INR</span>
             <span className="font-heading text-2xl text-white tracking-wider">
               ₹{product.price_inr.toLocaleString('en-IN')}
+            </span>
+            <span className="text-sm font-mono text-[#a3a3a3] line-through">
+              ₹{(product.original_price_inr || 799).toLocaleString('en-IN')}
             </span>
           </div>
 

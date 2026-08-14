@@ -1,5 +1,5 @@
 export type SizeOption = 'S' | 'M' | 'L' | 'XL' | 'XXL';
-export type EditionTier = 'Standard' | 'Deluxe' | 'Limited' | 'TEAM OG' | 'TEAM PANJA' | 'TEAM PK';
+export type EditionTier = 'BAGALBUA CLASSIC' | 'Standard' | 'Deluxe' | 'Limited';
 
 export interface ProductVariant {
   id: string;
@@ -16,11 +16,12 @@ export interface Product {
   description: string;
   design_story: string;
   price_inr: number;
+  original_price_inr?: number;
   images: string[];
   is_limited: boolean;
   stock_count: number;
   edition_tier: EditionTier;
-  team?: 'TEAM OG' | 'TEAM PANJA' | 'TEAM PK';
+  team?: string;
   materials?: string;
   fit?: string;
   variants?: ProductVariant[];

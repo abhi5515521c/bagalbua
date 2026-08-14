@@ -100,9 +100,14 @@ export const CartPage: React.FC = () => {
                           </button>
                         </div>
 
-                        <span className="font-heading text-2xl text-white">
-                          ₹{(item.product.price_inr * item.quantity).toLocaleString('en-IN')}
-                        </span>
+                        <div className="text-right">
+                          <span className="font-heading text-2xl text-white block">
+                            ₹{(item.product.price_inr * item.quantity).toLocaleString('en-IN')}
+                          </span>
+                          <span className="text-xs font-mono text-[#a3a3a3] line-through block">
+                            ₹{((item.product.original_price_inr || 799) * item.quantity).toLocaleString('en-IN')}
+                          </span>
+                        </div>
                       </div>
                     </div>
 
